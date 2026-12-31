@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameCarft.LK | පොටෝ ෆ්‍රේම් සහ ඔන්ලයින් ඕඩර්</title>
+  <!-- Google Fonts: Inter & Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans Sinhala"', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            },
+            charcoal: {
+              800: '#1e293b',
+              900: '#0f172a',
+              950: '#020617',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Sinhala', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .frame-shadow {
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.18), 0 4px 8px -4px rgba(15, 23, 42, 0.1);
+    }
+    .glass-sheen {
+      background: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0.15) 100%);
+    }
+    /* Custom scrollbar for tables */
+    .table-scroll::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+    .table-scroll::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .table-scroll::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-xs w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-charcoal-900/95 backdrop-blur-md text-white border-b border-slate-800 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#" onclick="switchView('store'); return false;" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 flex items-center justify-center shadow-lg shadow-gold-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-6 h-6 text-charcoal-950" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <rect x="7" y="7" width="10" height="10" rx="1" />
+            <path d="M7 15l3-3 2 2 3-3 2 2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-lg sm:text-xl font-extrabold tracking-tight leading-none">
+            FrameCarft<span class="text-gold-400">.LK</span>
+          </div>
+          <div class="text-[11px] sm:text-xs text-slate-400 mt-0.5 font-medium">
+            විශ්වාසනීය පොටෝ ෆ්‍රේම් සේවාව
+          </div>
+        </div>
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="nav-store-btn" onclick="switchView('store')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-sm font-medium text-slate-200 hover:text-white hover:bg-slate-800 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Storefront
+        </button>
+        <button id="nav-admin-btn" onclick="switchView('admin')" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-gold-500 hover:bg-gold-400 text-charcoal-950 shadow-md shadow-gold-500/20 transition-all active:scale-95">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+          <span>Admin Panel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1">
+
+    <!-- ==================== STOREFRONT VIEW ==================== -->
+    <div id="store-view">
+      <!-- Hero Section -->
+      <section class="relative bg-charcoal-900 text-white overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-gold-600/20 via-charcoal-900 to-charcoal-950"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-medium mb-5">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              සාධාරණ මිල • ඉහළම නිමාව • ආරක්ෂිත කුරියර් සේවාව
+            </div>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              ඔබේ වටිනා මතකයන් <span class="text-transparent bg-clip-text bg-gradient-to-r from-gold-400 to-amber-200">FrameCarft.LK</span> සමඟ සදාකාලික කරන්න
+            </h1>
+            <p class="mt-4 text-slate-300 text-sm sm:text-base lg:text-lg leading-relaxed">
+              Glass Frame, Cristel Laminate Frame සහ Flymount Frame ඇතුළු සියලුම ප්‍රමාණයන් දැන් පහසුවෙන් ඔන්ලයින් ඕඩර් කරන්න. පාරිභෝගිකයාටත් අපිටත් සාධාරණ මිල ගණන් යටතේ උසස් තත්ත්වයේ සේවාවක්.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a href="#catalog" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal-950 font-bold text-sm sm:text-base shadow-lg shadow-gold-500/25 transition-all active:scale-95">
+                ෆ්‍රේම් තෝරන්න (Shop Now)
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </a>
+              <div class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-slate-800/80 border border-slate-700 text-slate-200 text-xs sm:text-sm">
+                <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                100% ආරක්ෂිත ඇසුරුම්කරණය
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Strip -->
+      <section class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="flex items-center gap-3 p-2">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-sm text-charcoal-900">උසස් තත්ත්වයේ නිමාව</div>
+                <div class="text-xs text-slate-500">Glass, Laminate & Flymount</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-2">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-sm text-charcoal-900">කුරියර් හෝ Pickup පහසුකම</div>
+                <div class="text-xs text-slate-500">ලංකාවේ ඕනෑම තැනකට (අදාළ ප්‍රමාණ)</div>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-2">
+              <div class="w-10 h-10 rounded-xl bg-amber-50 text-gold-600 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div>
+                <div class="font-bold text-sm text-charcoal-900">සාධාරණ මිල ගණන්</div>
+                <div class="text-xs text-slate-500">විනිවිදභාවයෙන් යුතු මිල දර්ශනය</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Section -->
+      <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900">
+              අපගේ පොටෝ ෆ්‍රේම් (Product Catalog)
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base mt-1">
+              ඔබට අවශ්‍ය ෆ්‍රේම් වර්ගය සහ ප්‍රමාණය (Size) තෝරා <strong>Order Now</strong> ක්ලික් කරන්න.
+            </p>
+          </div>
+          <!-- Category Filter Tabs -->
+          <div id="category-tabs" class="flex flex-wrap gap-2">
+            <button data-category="All" onclick="filterCategory('All')" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-charcoal-900 text-white shadow-sm">
+              සියල්ල (All)
+            </button>
+            <button data-category="Glass Frame" onclick="filterCategory('Glass Frame')" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-gold-400">
+              Glass Frame
+            </button>
+            <button data-category="Cristel Laminate Frame" onclick="filterCategory('Cristel Laminate Frame')" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-gold-400">
+              Cristel Laminate Frame
+            </button>
+            <button data-category="Flymount Frame" onclick="filterCategory('Flymount Frame')" class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-gold-400">
+              Flymount Frame
+            </button>
+          </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
+          <!-- Products rendered via JS -->
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== ADMIN VIEW ==================== -->
+    <div id="admin-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+      <!-- Admin Login Screen -->
+      <div id="admin-login-card" class="max-w-md mx-auto bg-white rounded-3xl shadow-xl border border-slate-200 p-6 sm:p-8 mt-6">
+        <div class="w-14 h-14 mx-auto rounded-2xl bg-charcoal-900 text-gold-400 flex items-center justify-center mb-4 shadow-lg">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+          </svg>
+        </div>
+        <h2 class="text-2xl font-extrabold text-center text-charcoal-900">Admin Panel Login</h2>
+        <p class="text-center text-sm text-slate-500 mt-1">
+          FrameCarft.LK කළමනාකරණ පුවරුවට පිවිසීමට මුරපදය ඇතුළත් කරන්න.
+        </p>
+
+        <form onsubmit="handleAdminLogin(event)" class="mt-6 space-y-4">
+          <div>
+            <label for="admin-password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+              Password (මුරපදය)
+            </label>
+            <input type="password" id="admin-password" required placeholder="••••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 text-charcoal-900 transition" />
+          </div>
+          <p id="admin-login-error" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2">
+            මුරපදය වැරදියි! කරුණාකර නැවත උත්සාහ කරන්න.
+          </p>
+          <button type="submit" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-gold-400 font-bold text-sm shadow-md transition active:scale-95">
+            Login වන්න
+          </button>
+          <button type="button" onclick="switchView('store')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm transition">
+            ← ආපසු Storefront වෙත
+          </button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard Content -->
+      <div id="admin-dashboard" class="hidden space-y-6">
+        <!-- Admin Top Bar -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-charcoal-900 flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+              FrameCarft.LK Admin Panel
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              ඕඩර් කළමනාකරණය, මිල ගණන් සහ ලාභය සජීවීව යාවත්කාලීන කරන්න.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openResetConfirm()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-50 text-gold-700 border border-gold-200 hover:bg-amber-100 transition">
+              Reset Default Prices
+            </button>
+            <button onclick="switchView('store')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+              Storefront බලන්න
+            </button>
+            <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-red-600 hover:bg-red-700 text-white transition">
+              Logout
+            </button>
+          </div>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-slate-500 uppercase tracking-wide">Total Orders</div>
+            <div class="text-xs text-slate-400">මුළු ඕඩර් ගණන</div>
+            <div id="stat-total-orders" class="text-2xl sm:text-3xl font-extrabold text-charcoal-900 mt-2">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-amber-600 uppercase tracking-wide">Pending Orders</div>
+            <div class="text-xs text-slate-400">බලාපොරොත්තු වන</div>
+            <div id="stat-pending-orders" class="text-2xl sm:text-3xl font-extrabold text-amber-600 mt-2">0</div>
+          </div>
+          <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+            <div class="text-xs font-semibold text-blue-600 uppercase tracking-wide">Total Revenue</div>
+            <div class="text-xs text-slate-400">මුළු ආදායම (LKR)</div>
+            <div id="stat-total-revenue" class="text-xl sm:text-2xl font-extrabold text-charcoal-900 mt-2">Rs. 0</div>
+          </div>
+          <div class="bg-gradient-to-br from-charcoal-900 to-charcoal-800 rounded-2xl p-5 text-white shadow-md">
+            <div class="text-xs font-semibold text-gold-400 uppercase tracking-wide">Est. Total Profit</div>
+            <div class="text-xs text-slate-300">ඇස්තමේන්තු ලාභය</div>
+            <div id="stat-total-profit" class="text-xl sm:text-2xl font-extrabold text-gold-400 mt-2">Rs. 0</div>
+          </div>
+        </div>
+
+        <!-- Admin Tabs -->
+        <div class="flex gap-2 border-b border-slate-200">
+          <button id="tab-orders-btn" onclick="switchAdminTab('orders')" class="px-5 py-3 text-sm font-bold border-b-2 border-gold-500 text-charcoal-900 transition">
+            ඕඩර් කළමනාකරණය (Orders)
+          </button>
+          <button id="tab-pricing-btn" onclick="switchAdminTab('pricing')" class="px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-charcoal-900 transition">
+            මිල සහ පිරිවැය (Pricing & Cost)
+          </button>
+        </div>
+
+        <!-- Tab 1: Orders Management -->
+        <div id="admin-tab-orders" class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="font-bold text-charcoal-900">ලැබුණු ඕඩර් ලැයිස්තුව</h3>
+            <span class="text-xs text-slate-500">Status වෙනස් කරන්න හෝ අනවශ්‍ය ඕඩර් මකා දමන්න.</span>
+          </div>
+          <div class="overflow-x-auto table-scroll">
+            <table class="w-full text-left border-collapse min-w-[920px]">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="px-4 py-3 font-semibold">Order ID</th>
+                  <th class="px-4 py-3 font-semibold">Customer & Phone</th>
+                  <th class="px-4 py-3 font-semibold">Frame & Size</th>
+                  <th class="px-4 py-3 font-semibold text-center">Qty</th>
+                  <th class="px-4 py-3 font-semibold">Method</th>
+                  <th class="px-4 py-3 font-semibold text-right">Total</th>
+                  <th class="px-4 py-3 font-semibold text-right">Profit</th>
+                  <th class="px-4 py-3 font-semibold">Status</th>
+                  <th class="px-4 py-3 font-semibold text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Pricing & Cost Manager -->
+        <div id="admin-tab-pricing" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-4 sm:p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="font-bold text-charcoal-900">මිල ගණන් සහ ලාභ කළමනාකරණය (Live Pricing Editor)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">මෙහි සිදුකරන ඕනෑම වෙනස්කමක් ක්ෂණිකව Save වී Storefront එකේ යාවත්කාලීන වේ.</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto table-scroll">
+            <table class="w-full text-left border-collapse min-w-[820px]">
+              <thead>
+                <tr class="bg-slate-50 text-slate-600 text-xs uppercase tracking-wider border-b border-slate-200">
+                  <th class="px-4 py-3 font-semibold">Frame Type</th>
+                  <th class="px-4 py-3 font-semibold">Size</th>
+                  <th class="px-4 py-3 font-semibold">Cost (Rs.)</th>
+                  <th class="px-4 py-3 font-semibold">Delivery Fee (Rs.)</th>
+                  <th class="px-4 py-3 font-semibold">Selling Price (Rs.)</th>
+                  <th class="px-4 py-3 font-semibold text-right">Profit / Unit</th>
+                  <th class="px-4 py-3 font-semibold text-right">Margin %</th>
+                </tr>
+              </thead>
+              <tbody id="admin-pricing-tbody" class="divide-y divide-slate-100 text-sm">
+                <!-- Rendered via JS -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-charcoal-950 text-slate-400 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <div class="text-white font-extrabold text-lg">FrameCarft<span class="text-gold-400">.LK</span></div>
+        <p class="text-xs mt-1">© 2026 FrameCarft.LK — සියලුම හිමිකම් ඇවිරිණි.</p>
+      </div>
+      <div class="flex items-center gap-4 text-xs sm:text-sm">
+        <button onclick="switchView('store')" class="hover:text-white transition">Storefront</button>
+        <span class="text-slate-700">|</span>
+        <button onclick="switchView('admin')" class="text-gold-400 hover:text-gold-300 font-semibold transition">Admin Panel</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ORDER MODAL ==================== -->
+  <div id="order-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-200 animate-[fadeIn_0.2s_ease-out]">
+      <!-- Modal Header -->
+      <div class="sticky top-0 bg-charcoal-900 text-white px-6 py-4 flex items-center justify-between z-10">
+        <div>
+          <h3 class="font-bold text-lg">ඕඩරය ලබා දෙන්න (Order Now)</h3>
+          <p id="modal-product-subtitle" class="text-xs text-gold-400 font-medium mt-0.5"></p>
+        </div>
+        <button onclick="closeOrderModal()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 flex items-center justify-center text-slate-300 hover:text-white transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Order Form Body -->
+      <form id="order-form" onsubmit="submitOrder(event)" class="p-6 space-y-4">
+        <!-- Product Summary Card -->
+        <div class="flex items-center justify-between p-4 rounded-2xl bg-slate-50 border border-slate-200">
+          <div>
+            <div id="modal-frame-name" class="font-bold text-charcoal-900"></div>
+            <div id="modal-frame-size" class="text-sm text-slate-600"></div>
+          </div>
+          <div class="text-right">
+            <div class="text-xs text-slate-500">Unit Price</div>
+            <div id="modal-unit-price" class="font-extrabold text-lg text-gold-600"></div>
+          </div>
+        </div>
+
+        <!-- Quantity -->
+        <div class="flex items-center justify-between">
+          <label class="text-sm font-semibold text-slate-700">ප්‍රමාණය (Quantity)</label>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="adjustQty(-1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg flex items-center justify-center transition">−</button>
+            <input type="number" id="order-qty" value="1" min="1" max="100" onchange="updateOrderTotal()" class="w-16 text-center py-1.5 rounded-xl border border-slate-300 font-bold text-charcoal-900" />
+            <button type="button" onclick="adjustQty(1)" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 font-bold text-lg flex items-center justify-center transition">+</button>
+          </div>
+        </div>
+
+        <!-- Delivery / Pickup Toggle -->
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">ලබා ගන්නා ක්‍රමය (Method)</label>
+          <div class="grid grid-cols-2 gap-3">
+            <label id="label-delivery" class="flex items-center gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition">
+              <input type="radio" name="deliveryMethod" value="Delivery" onchange="updateOrderTotal()" class="accent-gold-600" />
+              <div>
+                <div class="text-sm font-bold text-charcoal-900">Delivery (කුරියර්)</div>
+                <div id="modal-delivery-fee-text" class="text-xs text-slate-500"></div>
+              </div>
+            </label>
+            <label id="label-pickup" class="flex items-center gap-2.5 p-3 rounded-xl border-2 cursor-pointer transition">
+              <input type="radio" name="deliveryMethod" value="Pickup" onchange="updateOrderTotal()" class="accent-gold-600" />
+              <div>
+                <div class="text-sm font-bold text-charcoal-900">Pickup (පැමිණ)</div>
+                <div class="text-xs text-emerald-600 font-medium">Rs. 0 (Free)</div>
+              </div>
+            </label>
+          </div>
+          <p id="pickup-only-note" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-xl px-3 py-2 mt-2">
+            මෙම විශාල ප්‍රමාණය සඳහා කුරියර් සේවාව නොමැති අතර, පැමිණ ලබා ගැනීම (Pickup Only) පමණි.
+          </p>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="cust-name" class="block text-xs font-semibold text-slate-700 mb-1">ඔබේ නම (Name) *</label>
+            <input type="text" id="cust-name" required placeholder="උදා: සමිත පෙරේරා" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm" />
+          </div>
+          <div>
+            <label for="cust-phone" class="block text-xs font-semibold text-slate-700 mb-1">දුරකථන අංකය (Phone) *</label>
+            <input type="tel" id="cust-phone" required placeholder="07X XXX XXXX" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm" />
+          </div>
+        </div>
+
+        <div id="address-wrapper">
+          <label for="cust-address" class="block text-xs font-semibold text-slate-700 mb-1">ලිපිනය (Delivery Address) *</label>
+          <textarea id="cust-address" rows="2" placeholder="නොම්මරය, පාර, නගරය..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm"></textarea>
+        </div>
+
+        <div>
+          <label for="cust-notes" class="block text-xs font-semibold text-slate-700 mb-1">විශේෂ සටහන් / Photo Link (Optional)</label>
+          <textarea id="cust-notes" rows="2" placeholder="ඔබේ ෆොටෝ එකේ link එක හෝ විශේෂ ඉල්ලීම් මෙහි සඳහන් කරන්න..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-gold-500 text-sm"></textarea>
+        </div>
+
+        <!-- Price Breakdown -->
+        <div class="p-4 rounded-2xl bg-charcoal-900 text-white space-y-1.5">
+          <div class="flex justify-between text-xs text-slate-300">
+            <span>Subtotal (<span id="summary-qty">1</span> × <span id="summary-unit">Rs. 0</span>)</span>
+            <span id="summary-subtotal">Rs. 0</span>
+          </div>
+          <div class="flex justify-between text-xs text-slate-300">
+            <span>Delivery Fee (කුරියර් ගාස්තුව)</span>
+            <span id="summary-delivery">Rs. 0</span>
+          </div>
+          <div class="border-t border-slate-700 pt-2 mt-2 flex justify-between items-center">
+            <span class="font-bold text-sm">මුළු මුදල (Total)</span>
+            <span id="summary-total" class="text-xl font-extrabold text-gold-400">Rs. 0</span>
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal-950 font-extrabold text-sm sm:text-base shadow-lg shadow-gold-500/25 transition active:scale-95">
+          ඕඩරය තහවුරු කරන්න (Confirm Order)
+        </button>
+      </form>
+
+      <!-- Order Confirmation Screen -->
+      <div id="order-success" class="hidden p-6 sm:p-8 text-center space-y-4">
+        <div class="w-16 h-16 mx-auto rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+          <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h3 class="text-xl font-extrabold text-charcoal-900">ඔබේ ඕඩරය සාර්ථකයි!</h3>
+        <p class="text-sm text-slate-600">
+          FrameCarft.LK වෙත ඕඩර් කළාට ස්තූතියි. අපි ඉක්මනින්ම ඔබව දුරකථනයෙන් සම්බන්ධ කර ගන්නෙමු.
+        </p>
+        <div id="confirmation-details" class="text-left bg-slate-50 border border-slate-200 rounded-2xl p-4 text-sm space-y-1.5">
+          <!-- Populated via JS -->
+        </div>
+        <button onclick="closeOrderModal()" class="w-full py-3 rounded-xl bg-charcoal-900 hover:bg-charcoal-800 text-white font-bold text-sm transition">
+          හරි, නැවත Storefront වෙත
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-charcoal-950/70 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200 text-center space-y-4">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-100 text-gold-600 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-extrabold text-charcoal-900">මිල ගණන් නැවත සකසන්නද?</h3>
+      <p class="text-xs text-slate-600">
+        ඔබ විසින් වෙනස් කළ සියලුම මිල ගණන් මුල් (Default) මිල ගණන් වලට නැවත පත් වනු ඇත.
+      </p>
+      <div class="flex gap-2">
+        <button onclick="closeResetConfirm()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">අවලංගු කරන්න</button>
+        <button onclick="confirmResetPrices()" class="flex-1 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-charcoal-950 font-bold text-sm">Reset කරන්න</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Script -->
+  <script>
+    // ==================== DEFAULT CATALOG DATA ====================
+    const DEFAULT_PRODUCTS = [
+      // Glass Frame
+      { id: 'gf-6x4', type: 'Glass Frame', size: '6×4', cost: 350, delivery: 350, price: 650 },
+      { id: 'gf-5x7', type: 'Glass Frame', size: '5×7', cost: 450, delivery: 350, price: 800 },
+      { id: 'gf-6x8', type: 'Glass Frame', size: '6×8', cost: 500, delivery: 350, price: 900 },
+      { id: 'gf-8x10', type: 'Glass Frame', size: '8×10', cost: 700, delivery: 450, price: 1200 },
+      { id: 'gf-8x12', type: 'Glass Frame', size: '8×12', cost: 750, delivery: 450, price: 1300 },
+      { id: 'gf-10x12', type: 'Glass Frame', size: '10×12', cost: 850, delivery: null, price: 1500 },
+      { id: 'gf-10x15', type: 'Glass Frame', size: '10×15', cost: 900, delivery: null, price: 1650 },
+      { id: 'gf-12x15', type: 'Glass Frame', size: '12×15', cost: 1200, delivery: null, price: 2100 },
+      { id: 'gf-12x18', type: 'Glass Frame', size: '12×18', cost: 1300, delivery: null, price: 2300 },
+      { id: 'gf-16x24', type: 'Glass Frame', size: '16×24', cost: 3200, delivery: null, price: 5000 },
+      { id: 'gf-20x30', type: 'Glass Frame', size: '20×30', cost: 5200, delivery: null, price: 7800 },
+
+      // Cristel Laminate Frame
+      { id: 'cl-6x4', type: 'Cristel Laminate Frame', size: '6×4', cost: 500, delivery: 450, price: 900 },
+      { id: 'cl-6x8', type: 'Cristel Laminate Frame', size: '6×8', cost: 650, delivery: 450, price: 1150 },
+      { id: 'cl-8x10', type: 'Cristel Laminate Frame', size: '8×10', cost: 1000, delivery: 450, price: 1700 },
+      { id: 'cl-8x12', type: 'Cristel Laminate Frame', size: '8×12', cost: 1100, delivery: 450, price: 1850 },
+      { id: 'cl-10x15', type: 'Cristel Laminate Frame', size: '10×15', cost: 1500, delivery: 550, price: 2500 },
+      { id: 'cl-12x18', type: 'Cristel Laminate Frame', size: '12×18', cost: 1900, delivery: 550, price: 3100 },
+
+      // Flymount Frame
+      { id: 'fm-8x10', type: 'Flymount Frame', size: '8×10', cost: 950, delivery: 450, price: 1600 },
+      { id: 'fm-8x12', type: 'Flymount Frame', size: '8×12', cost: 1150, delivery: 450, price: 1900 },
+      { id: 'fm-10x15', type: 'Flymount Frame', size: '10×15', cost: 1400, delivery: 450, price: 2300 },
+      { id: 'fm-12x18', type: 'Flymount Frame', size: '12×18', cost: 2200, delivery: 450, price: 3500 },
+    ];
+
+    const STORAGE_KEYS = {
+      PRODUCTS: 'framecarft_products_v1',
+      ORDERS: 'framecarft_orders_v1',
+      ADMIN_AUTH: 'framecarft_admin_auth_v1'
+    };
+
+    const ADMIN_PASSWORD = 'samitha@2002';
+
+    // ==================== STATE ====================
+    let products = [];
+    let orders = [];
+    let activeCategory = 'All';
+    let selectedProduct = null;
+    let isAdminLoggedIn = false;
+
+    // ==================== INIT & STORAGE ====================
+    function loadState() {
+      try {
+        const savedProducts = localStorage.getItem(STORAGE_KEYS.PRODUCTS);
+        products = savedProducts ? JSON.parse(savedProducts) : JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      } catch (e) {
+        products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      }
+
+      try {
+        const savedOrders = localStorage.getItem(STORAGE_KEYS.ORDERS);
+        orders = savedOrders ? JSON.parse(savedOrders) : [];
+      } catch (e) {
+        orders = [];
+      }
+
+      isAdminLoggedIn = localStorage.getItem(STORAGE_KEYS.ADMIN_AUTH) === 'true';
+    }
+
+    function saveProducts() {
+      localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(products));
+    }
+
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+    }
+
+    // ==================== UTILITIES ====================
+    function formatLKR(amount) {
+      return 'Rs. ' + Number(amount || 0).toLocaleString('en-LK');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-red-600 text-white'
+        : type === 'warning'
+        ? 'bg-amber-500 text-charcoal-950'
+        : 'bg-charcoal-900 text-white border border-gold-500/40';
+
+      toast.className = `${colors} px-4 py-3 rounded-xl shadow-xl text-sm font-semibold flex items-center gap-2 pointer-events-auto transition-all duration-300`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // ==================== VIEW SWITCHING ====================
+    function switchView(view) {
+      const storeView = document.getElementById('store-view');
+      const adminView = document.getElementById('admin-view');
+      if (view === 'admin') {
+        storeView.classList.add('hidden');
+        adminView.classList.remove('hidden');
+        updateAdminAuthUI();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        adminView.classList.add('hidden');
+        storeView.classList.remove('hidden');
+        renderProducts();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // ==================== STOREFRONT RENDER ====================
+    function filterCategory(category) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-tab').forEach(btn => {
+        const isActive = btn.dataset.category === category;
+        btn.className = isActive
+          ? 'cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-charcoal-900 text-white shadow-sm'
+          : 'cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-white text-slate-700 border border-slate-200 hover:border-gold-400';
+      });
+      renderProducts();
+    }
+
+    function getFrameVisual(type, size) {
+      let outerBorder = 'border-charcoal-900';
+      let matBg = 'bg-white';
+      let badgeColor = 'bg-slate-900 text-white';
+
+      if (type === 'Cristel Laminate Frame') {
+        outerBorder = 'border-gold-500';
+        matBg = 'bg-amber-50/40';
+        badgeColor = 'bg-gold-500 text-charcoal-950';
+      } else if (type === 'Flymount Frame') {
+        outerBorder = 'border-slate-700';
+        matBg = 'bg-slate-100';
+        badgeColor = 'bg-slate-700 text-white';
+      }
+
+      return `
+        <div class="relative h-44 bg-gradient-to-br from-slate-100 to-slate-200/70 rounded-2xl flex items-center justify-center p-4 overflow-hidden">
+          <div class="relative w-28 h-36 ${outerBorder} border-[6px] ${matBg} rounded-sm frame-shadow flex flex-col items-center justify-center p-2 transition-transform duration-300 group-hover:scale-105">
+            <div class="w-full h-full bg-gradient-to-br from-slate-200 via-slate-100 to-amber-50 flex flex-col items-center justify-center text-center p-1 relative overflow-hidden">
+              <div class="absolute inset-0 glass-sheen pointer-events-none"></div>
+              <svg class="w-7 h-7 text-slate-400 mb-1" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+              <span class="text-[11px] font-extrabold text-charcoal-900">${size}"</span>
+            </div>
+          </div>
+          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-bold ${badgeColor} shadow-sm">
+            ${type}
+          </span>
+        </div>
+      `;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('product-grid');
+      const filtered = activeCategory === 'All'
+        ? products
+        : products.filter(p => p.type === activeCategory);
+
+      grid.innerHTML = filtered.map(p => {
+        const hasDelivery = p.delivery !== null && p.delivery !== '' && Number(p.delivery) > 0;
+        const deliveryBadge = hasDelivery
+          ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+               <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+               Courier: ${formatLKR(p.delivery)}
+             </span>`
+          : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-amber-50 text-amber-800 border border-amber-200">
+               Pickup Only / කුරියර් නොමැත
+             </span>`;
+
+        return `
+          <div class="group bg-white rounded-3xl border border-slate-200 p-4 shadow-sm hover:shadow-xl hover:border-gold-400/60 transition-all duration-300 flex flex-col">
+            ${getFrameVisual(p.type, p.size)}
+            <div class="mt-4 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-bold text-charcoal-900 text-base">${p.type}</h3>
+                  <div class="text-sm font-semibold text-slate-500 mt-0.5">Size: <span class="text-charcoal-900">${p.size}</span></div>
+                </div>
+                <div class="text-right">
+                  <div class="text-[11px] text-slate-400 font-medium">මිල (Price)</div>
+                  <div class="text-lg font-extrabold text-gold-600">${formatLKR(p.price)}</div>
+                </div>
+              </div>
+              <div class="mt-3">
+                ${deliveryBadge}
+              </div>
+              <button onclick="openOrderModal('${p.id}')" class="mt-4 w-full py-2.5 rounded-xl bg-charcoal-900 hover:bg-gold-500 text-white hover:text-charcoal-950 font-bold text-sm transition-all active:scale-95 shadow-sm">
+                Order Now
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== ORDER MODAL LOGIC ====================
+    function openOrderModal(productId) {
+      selectedProduct = products.find(p => p.id === productId);
+      if (!selectedProduct) return;
+
+      document.getElementById('order-form').classList.remove('hidden');
+      document.getElementById('order-success').classList.add('hidden');
+      document.getElementById('order-form').reset();
+      document.getElementById('order-qty').value = 1;
+
+      document.getElementById('modal-product-subtitle').textContent = `${selectedProduct.type} • Size ${selectedProduct.size}`;
+      document.getElementById('modal-frame-name').textContent = selectedProduct.type;
+      document.getElementById('modal-frame-size').textContent = `Size: ${selectedProduct.size} inches`;
+      document.getElementById('modal-unit-price').textContent = formatLKR(selectedProduct.price);
+
+      const hasDelivery = selectedProduct.delivery !== null && selectedProduct.delivery !== '' && Number(selectedProduct.delivery) > 0;
+      const deliveryRadio = document.querySelector('input[name="deliveryMethod"][value="Delivery"]');
+      const pickupRadio = document.querySelector('input[name="deliveryMethod"][value="Pickup"]');
+      const deliveryLabel = document.getElementById('label-delivery');
+      const pickupOnlyNote = document.getElementById('pickup-only-note');
+      const feeText = document.getElementById('modal-delivery-fee-text');
+
+      if (hasDelivery) {
+        deliveryRadio.disabled = false;
+        deliveryRadio.checked = true;
+        deliveryLabel.classList.remove('opacity-50', 'cursor-not-allowed', 'bg-slate-100');
+        deliveryLabel.classList.add('cursor-pointer');
+        feeText.textContent = formatLKR(selectedProduct.delivery);
+        pickupOnlyNote.classList.add('hidden');
+      } else {
+        deliveryRadio.disabled = true;
+        pickupRadio.checked = true;
+        deliveryLabel.classList.add('opacity-50', 'cursor-not-allowed', 'bg-slate-100');
+        deliveryLabel.classList.remove('cursor-pointer');
+        feeText.textContent = 'නොමැත';
+        pickupOnlyNote.classList.remove('hidden');
+      }
+
+      updateOrderTotal();
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrderModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function adjustQty(delta) {
+      const input = document.getElementById('order-qty');
+      let val = parseInt(input.value || 1, 10) + delta;
+      if (val < 1) val = 1;
+      if (val > 100) val = 100;
+      input.value = val;
+      updateOrderTotal();
+    }
+
+    function updateOrderTotal() {
+      if (!selectedProduct) return;
+      const qty = Math.max(1, parseInt(document.getElementById('order-qty').value || 1, 10));
+      const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      const deliveryFee = (method === 'Delivery' && selectedProduct.delivery) ? Number(selectedProduct.delivery) : 0;
+      const subtotal = Number(selectedProduct.price) * qty;
+      const total = subtotal + deliveryFee;
+
+      // Update radio card styles
+      const labelDel = document.getElementById('label-delivery');
+      const labelPick = document.getElementById('label-pickup');
+      if (method === 'Delivery') {
+        labelDel.classList.add('border-gold-500', 'bg-amber-50/60');
+        labelDel.classList.remove('border-slate-200');
+        labelPick.classList.remove('border-gold-500', 'bg-amber-50/60');
+        labelPick.classList.add('border-slate-200');
+      } else {
+        labelPick.classList.add('border-gold-500', 'bg-amber-50/60');
+        labelPick.classList.remove('border-slate-200');
+        labelDel.classList.remove('border-gold-500', 'bg-amber-50/60');
+        labelDel.classList.add('border-slate-200');
+      }
+
+      // Toggle address field
+      const addrWrap = document.getElementById('address-wrapper');
+      const addrInput = document.getElementById('cust-address');
+      if (method === 'Delivery') {
+        addrWrap.classList.remove('hidden');
+        addrInput.required = true;
+      } else {
+        addrWrap.classList.add('hidden');
+        addrInput.required = false;
+      }
+
+      document.getElementById('summary-qty').textContent = qty;
+      document.getElementById('summary-unit').textContent = formatLKR(selectedProduct.price);
+      document.getElementById('summary-subtotal').textContent = formatLKR(subtotal);
+      document.getElementById('summary-delivery').textContent = formatLKR(deliveryFee);
+      document.getElementById('summary-total').textContent = formatLKR(total);
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (!selectedProduct) return;
+
+      const qty = Math.max(1, parseInt(document.getElementById('order-qty').value || 1, 10));
+      const method = document.querySelector('input[name="deliveryMethod"]:checked').value;
+      const deliveryFee = (method === 'Delivery' && selectedProduct.delivery) ? Number(selectedProduct.delivery) : 0;
+      const subtotal = Number(selectedProduct.price) * qty;
+      const total = subtotal + deliveryFee;
+      const profit = (Number(selectedProduct.price) - Number(selectedProduct.cost)) * qty;
+
+      const orderId = 'FC-' + Math.floor(10000 + Math.random() * 90000);
+      const newOrder = {
+        id: orderId,
+        createdAt: new Date().toLocaleString('en-LK'),
+        customerName: document.getElementById('cust-name').value.trim(),
+        phone: document.getElementById('cust-phone').value.trim(),
+        address: method === 'Delivery' ? document.getElementById('cust-address').value.trim() : 'Pickup',
+        notes: document.getElementById('cust-notes').value.trim(),
+        productId: selectedProduct.id,
+        frameType: selectedProduct.type,
+        size: selectedProduct.size,
+        unitPrice: Number(selectedProduct.price),
+        unitCost: Number(selectedProduct.cost),
+        qty,
+        method,
+        deliveryFee,
+        total,
+        profit,
+        status: 'Pending'
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+
+      // Show success UI
+      document.getElementById('order-form').classList.add('hidden');
+      document.getElementById('order-success').classList.remove('hidden');
+      document.getElementById('confirmation-details').innerHTML = `
+        <div class="flex justify-between"><span class="text-slate-500">Order ID:</span><span class="font-extrabold text-charcoal-900">${orderId}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">නම:</span><span class="font-semibold">${newOrder.customerName}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">ෆ්‍රේම් එක:</span><span class="font-semibold">${newOrder.frameType} (${newOrder.size}) × ${newOrder.qty}</span></div>
+        <div class="flex justify-between"><span class="text-slate-500">ක්‍රමය:</span><span class="font-semibold">${newOrder.method}</span></div>
+        <div class="flex justify-between border-t border-slate-200 pt-2 mt-1"><span class="font-bold">මුළු මුදල:</span><span class="font-extrabold text-gold-600">${formatLKR(newOrder.total)}</span></div>
+      `;
+
+      showToast('ඕඩරය සාර්ථකව ඇතුළත් කරන ලදී!');
+    }
+
+    // ==================== ADMIN AUTH & TABS ====================
+    function updateAdminAuthUI() {
+      const loginCard = document.getElementById('admin-login-card');
+      const dashboard = document.getElementById('admin-dashboard');
+      if (isAdminLoggedIn) {
+        loginCard.classList.add('hidden');
+        dashboard.classList.remove('hidden');
+        renderAdminStats();
+        renderAdminOrders();
+        renderAdminPricing();
+      } else {
+        loginCard.classList.remove('hidden');
+        dashboard.classList.add('hidden');
+        document.getElementById('admin-password').value = '';
+        document.getElementById('admin-login-error').classList.add('hidden');
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const input = document.getElementById('admin-password').value;
+      const err = document.getElementById('admin-login-error');
+      if (input === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        localStorage.setItem(STORAGE_KEYS.ADMIN_AUTH, 'true');
+        err.classList.add('hidden');
+        updateAdminAuthUI();
+        showToast('Admin Panel වෙත සාදරයෙන් පිළිගනිමු!');
+      } else {
+        err.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      isAdminLoggedIn = false;
+      localStorage.removeItem(STORAGE_KEYS.ADMIN_AUTH);
+      updateAdminAuthUI();
+      showToast('Logout සාර්ථකයි.');
+    }
+
+    function switchAdminTab(tab) {
+      const ordersTab = document.getElementById('admin-tab-orders');
+      const pricingTab = document.getElementById('admin-tab-pricing');
+      const ordersBtn = document.getElementById('tab-orders-btn');
+      const pricingBtn = document.getElementById('tab-pricing-btn');
+
+      if (tab === 'orders') {
+        ordersTab.classList.remove('hidden');
+        pricingTab.classList.add('hidden');
+        ordersBtn.className = 'px-5 py-3 text-sm font-bold border-b-2 border-gold-500 text-charcoal-900 transition';
+        pricingBtn.className = 'px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-charcoal-900 transition';
+      } else {
+        pricingTab.classList.remove('hidden');
+        ordersTab.classList.add('hidden');
+        pricingBtn.className = 'px-5 py-3 text-sm font-bold border-b-2 border-gold-500 text-charcoal-900 transition';
+        ordersBtn.className = 'px-5 py-3 text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-charcoal-900 transition';
+      }
+    }
+
+    // ==================== ADMIN STATS & ORDERS ====================
+    function renderAdminStats() {
+      const totalOrders = orders.length;
+      const pendingOrders = orders.filter(o => o.status === 'Pending').length;
+      const activeOrders = orders.filter(o => o.status !== 'Cancelled');
+      const totalRevenue = activeOrders.reduce((sum, o) => sum + Number(o.total || 0), 0);
+      const totalProfit = activeOrders.reduce((sum, o) => sum + Number(o.profit || 0), 0);
+
+      document.getElementById('stat-total-orders').textContent = totalOrders;
+      document.getElementById('stat-pending-orders').textContent = pendingOrders;
+      document.getElementById('stat-total-revenue').textContent = formatLKR(totalRevenue);
+      document.getElementById('stat-total-profit').textContent = formatLKR(totalProfit);
+    }
+
+    function renderAdminOrders() {
+      const tbody = document.getElementById('admin-orders-tbody');
+      if (orders.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="9" class="px-4 py-12 text-center text-slate-400">
+              තවමත් ඕඩර් කිසිවක් ලැබී නොමැත.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = orders.map(o => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-4 py-3 font-bold text-charcoal-900 whitespace-nowrap">
+            <div>${o.id}</div>
+            <div class="text-[11px] font-normal text-slate-400">${o.createdAt || ''}</div>
+          </td>
+          <td class="px-4 py-3">
+            <div class="font-semibold text-charcoal-900">${o.customerName}</div>
+            <div class="text-xs text-slate-500">${o.phone}</div>
+            ${o.notes ? `<div class="text-[11px] text-gold-700 mt-0.5 truncate max-w-[180px]" title="${o.notes}">Note: ${o.notes}</div>` : ''}
+          </td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            <div class="font-medium text-charcoal-900">${o.frameType}</div>
+            <div class="text-xs text-slate-500">Size: ${o.size}</div>
+          </td>
+          <td class="px-4 py-3 text-center font-bold">${o.qty}</td>
+          <td class="px-4 py-3 whitespace-nowrap">
+            <span class="px-2 py-0.5 rounded-lg text-xs font-semibold ${o.method === 'Delivery' ? 'bg-blue-50 text-blue-700' : 'bg-amber-50 text-amber-800'}">
+              ${o.method}
+            </span>
+          </td>
+          <td class="px-4 py-3 text-right font-bold whitespace-nowrap">${formatLKR(o.total)}</td>
+          <td class="px-4 py-3 text-right font-bold text-emerald-600 whitespace-nowrap">${formatLKR(o.profit)}</td>
+          <td class="px-4 py-3">
+            <select onchange="updateOrderStatus('${o.id}', this.value)" class="px-2.5 py-1.5 rounded-xl text-xs font-bold border border-slate-200 focus:outline-none focus:ring-2 focus:ring-gold-500 ${
+              o.status === 'Completed' ? 'bg-emerald-50 text-emerald-700' :
+              o.status === 'Cancelled' ? 'bg-red-50 text-red-700' :
+              'bg-amber-50 text-amber-700'
+            }">
+              <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+              <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+              <option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+            </select>
+          </td>
+          <td class="px-4 py-3 text-center">
+            <button onclick="deleteOrder('${o.id}')" class="p-2 rounded-lg text-red-500 hover:bg-red-50 hover:text-red-700 transition" title="Delete Order">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function updateOrderStatus(orderId, newStatus) {
+      const order = orders.find(o => o.id === orderId);
+      if (!order) return;
+      order.status = newStatus;
+      saveOrders();
+      renderAdminStats();
+      renderAdminOrders();
+      showToast(`Order ${orderId} → ${newStatus}`);
+    }
+
+    function deleteOrder(orderId) {
+      orders = orders.filter(o => o.id !== orderId);
+      saveOrders();
+      renderAdminStats();
+      renderAdminOrders();
+      showToast(`Order ${orderId} මකා දමන ලදී.`, 'warning');
+    }
+
+    // ==================== ADMIN PRICING MANAGER ====================
+    function renderAdminPricing() {
+      const tbody = document.getElementById('admin-pricing-tbody');
+      tbody.innerHTML = products.map((p, idx) => {
+        const profit = Number(p.price) - Number(p.cost);
+        const margin = p.price > 0 ? ((profit / p.price) * 100).toFixed(1) : '0.0';
+        const deliveryVal = (p.delivery === null || p.delivery === undefined) ? '' : p.delivery;
+
+        return `
+          <tr class="hover:bg-slate-50 transition">
+            <td class="px-4 py-3 font-semibold text-charcoal-900 whitespace-nowrap">${p.type}</td>
+            <td class="px-4 py-3 font-bold text-slate-700 whitespace-nowrap">${p.size}</td>
+            <td class="px-4 py-3">
+              <input type="number" min="0" value="${p.cost}" onchange="updateProductField(${idx}, 'cost', this.value)" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-gold-500 focus:outline-none" />
+            </td>
+            <td class="px-4 py-3">
+              <input type="number" min="0" placeholder="No" value="${deliveryVal}" onchange="updateProductField(${idx}, 'delivery', this.value)" class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 text-sm font-semibold focus:ring-2 focus:ring-gold-500 focus:outline-none" />
+            </td>
+            <td class="px-4 py-3">
+              <input type="number" min="0" value="${p.price}" onchange="updateProductField(${idx}, 'price', this.value)" class="w-28 px-2.5 py-1.5 rounded-lg border-2 border-gold-300 bg-amber-50/40 text-sm font-bold text-charcoal-900 focus:ring-2 focus:ring-gold-500 focus:outline-none" />
+            </td>
+            <td class="px-4 py-3 text-right font-extrabold ${profit >= 0 ? 'text-emerald-600' : 'text-red-600'} whitespace-nowrap">
+              ${formatLKR(profit)}
+            </td>
+            <td class="px-4 py-3 text-right whitespace-nowrap">
+              <span class="px-2 py-1 rounded-lg text-xs font-bold ${profit >= 0 ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}">
+                ${margin}%
+              </span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function updateProductField(index, field, rawValue) {
+      if (field === 'delivery') {
+        products[index].delivery = rawValue === '' || Number(rawValue) <= 0 ? null : Number(rawValue);
+      } else {
+        products[index][field] = Math.max(0, Number(rawValue) || 0);
+      }
+      saveProducts();
+      renderAdminPricing();
+      renderProducts();
+      showToast('මිල ගණන් සාර්ථකව යාවත්කාලීන විය!');
+    }
+
+    function openResetConfirm() {
+      const m = document.getElementById('reset-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeResetConfirm() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetPrices() {
+      products = JSON.parse(JSON.stringify(DEFAULT_PRODUCTS));
+      saveProducts();
+      renderAdminPricing();
+      renderProducts();
+      closeResetConfirm();
+      showToast('මිල ගණන් Default තත්ත්වයට නැවත සකසන ලදී.');
+    }
+
+    // ==================== BOOTSTRAP ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderProducts();
+    });
+  </script>
+</body>
+</html>
